@@ -30,3 +30,6 @@ data/*.parquet
 # Development exploration notebooks
 scripts/explore_BLS.ipynb
 scripts/explore_cdc.ipynb
+
+# Local VS Code settings
+.vscode/
