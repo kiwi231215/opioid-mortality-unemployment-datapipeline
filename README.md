@@ -141,3 +141,5 @@ uv run sphinx-build -b html docs docs/_build/html
 Open `docs/_build/html/index.html` to view the API reference.
 
 An example Jupyter notebook (vignette) demonstrates the complete data retrieval and processing workflow.
+
+The full API documentation is available on [Read the Docs](https://opioid-mortality-unemployment-datapipeline.readthedocs.io/en/latest/#)
