@@ -16,7 +16,7 @@ Note: both datasets are retrieved through their respective APIs. The pipeline us
 ## Features
 
 ### Core functions
-- Automated API retreival 
+- Automated API retrieval 
   - Retrieve synthetic opioid mortality data from the CDC Socrata API using offset-based pagination.
   - Fetch state-level unemployment data through the BLS API v2, with API key authentication and request batching.
 - Data cleaning and standardization
@@ -36,7 +36,7 @@ Note: both datasets are retrieved through their respective APIs. The pipeline us
   - Run the complete pipeline without manually downloading or merging datasets.
   - Retrieve the latest published source data whenever the pipeline is executed.
 
-### Testing and Validations
+### Testing and Validation
 - Data integrity check
   - Validate unique state-year identifiers and identify unmatched observations.
   - Check missing data and geographic coverage in the resulting dataset.
@@ -47,8 +47,8 @@ Note: both datasets are retrieved through their respective APIs. The pipeline us
 
 Clone the repository and install the project dependencies using `uv`:
 ```bash
-git clone git@github.come: kiwi231215/opioid-mortality-unemployment-datapipeline.git
-cd opioid-mortality-unemployment-datapipeline.git
+git clone https://github.com/kiwi231215/opioid-mortality-unemployment-datapipeline.git
+cd opioid-mortality-unemployment-datapipeline
 uv sync
 ```
 
@@ -67,7 +67,7 @@ The `.env` file is excluded from Git tracking to prevent accidental exposure of 
 
 ## Usage
 
-### Generate the State-Yeal Panel
+### Generate the State-Year Panel
 
 To retrieve and merge the latest published CDC mortality and BLS unemployment data, please run the following code:
 ```python
@@ -86,7 +86,7 @@ panel = update_panel(start_year=2019, end_year=2020)
 
 ### Export the dataset
 
-Specify output_path to save the panel as CSV or Parquet:
+Specify `output_path` to save the dataset to a CSV file.
 
 ```python
 panel = update_panel(
@@ -96,7 +96,7 @@ panel = update_panel(
 )
 ```
 
-The exported dataset should include the folloing columns:
+The exported dataset should include the following columns:
 
 |  Columns  |  Description  |
 | --- | ---
@@ -116,7 +116,7 @@ In general, the available dataset provides a better understanding of data set va
 - Geographic coverage: data for Louisiana (LA) was absent from the CDC dataset.
 - Missing data: Some mortality counts are suppressed or flagged for low data quality.
 - Provisional mortality counts: CDC observations are provisional counts, not finalized annual mortality rates.
-- Data updates: the update_panel() function retrieves currently published API data, and the results may vary on different retreival dates.
+- Data updates: the update_panel() function retrieves currently published API data, and the results may vary on different retrieval dates.
 
 ## Testing & Documentation
 
